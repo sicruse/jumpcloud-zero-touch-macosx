@@ -45,14 +45,13 @@ Some applications are provisioned through **JumpCloud's Software Management cata
 
 ### Business Workstation
 
-Covers the standard employee toolset — messaging, screen recording, window management, and hardware authentication. Chrome, Claude Desktop, and ChatGPT Desktop are provisioned via the JumpCloud catalogue instead (see below); ChatGPT **Atlas** is a separate app with no catalogue entry, so it stays in the Brewfile.
+Covers the standard employee toolset — messaging, screen recording, and window management. Chrome, Claude Desktop, and ChatGPT Desktop are provisioned via the JumpCloud catalogue instead (see below); ChatGPT **Atlas** is a separate app with no catalogue entry, so it stays in the Brewfile.
 
 | Cask | Application |
 |------|-------------|
 | `slack` | Slack |
 | `loom` | Loom Screen Recorder |
 | `rectangle` | Rectangle Window Manager |
-| `yubico-authenticator` | Yubico Authenticator |
 | `chatgpt-atlas` | ChatGPT Atlas Browser |
 
 ### Developer Workstation

@@ -89,7 +89,6 @@ cask_args appdir: "~/Applications"
 cask "slack"
 cask "loom"
 cask "rectangle"
-cask "yubico-authenticator"
 cask "chatgpt-atlas"
 EOF
 
