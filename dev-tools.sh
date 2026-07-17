@@ -76,9 +76,6 @@ if [[ -z "$BREW" ]]; then
   exit 1
 fi
 
-ARCH="$(uname -m)"
-OS_MAJOR="$(/usr/bin/sw_vers -productVersion | awk -F. '{print $1}')"
-
 # Path to your Brewfile (could also curl from a hosted repo instead)
 BREWFILE="$HOME/.config/homebrew/Brewfile.devtools"
 mkdir -p "$(dirname "$BREWFILE")"
@@ -88,29 +85,22 @@ cask_args appdir: "~/Applications"
 
 cask "1password-cli"
 cask "claude-code"
-cask "cursor"
-cask "github"
 cask "pgadmin4"
 cask "dbvisualizer"
-cask "docker-desktop"
 EOF
 
-# Gate casks that won't install everywhere
-SKIP=()
-
-# docker-desktop requires macOS >= 14
-if [[ "$OS_MAJOR" -lt 14 ]]; then
-  SKIP+=("docker-desktop")
-fi
-
-# Tell brew bundle to skip these casks
-export HOMEBREW_BUNDLE_CASK_SKIP="${SKIP[*]:-}"
+# cursor, github (GitHub Desktop), and docker-desktop are provisioned
+# through the JumpCloud Software Management catalogue instead of
+# Homebrew — see README.md "Apps Provisioned via JumpCloud Catalogue".
+# Only apps with no catalogue entry stay in this Brewfile. 1password-cli
+# is the `op` CLI binary, distinct from the catalogued 1Password desktop
+# app, so it stays here.
 
 # Suppress the macOS "downloaded from the Internet" Gatekeeper dialog
 # by preventing Homebrew from setting the quarantine extended attribute.
 export HOMEBREW_CASK_OPTS="--no-quarantine"
 
-log "Running brew bundle install (skipping: ${HOMEBREW_BUNDLE_CASK_SKIP:-none})"
+log "Running brew bundle install"
 "$BREW" bundle install --file "$BREWFILE" --no-upgrade --verbose
 
 log "Dev tools install completed successfully."

@@ -86,23 +86,20 @@ mkdir -p "$(dirname "$BREWFILE")"
 cat > "$BREWFILE" <<'EOF'
 cask_args appdir: "~/Applications"
 
-cask "claude"
-cask "google-chrome"
 cask "slack"
 cask "loom"
 cask "rectangle"
 cask "yubico-authenticator"
-cask "chatgpt"
 cask "chatgpt-atlas"
 EOF
 
+# claude, google-chrome (Chrome), and chatgpt are provisioned through the
+# JumpCloud Software Management catalogue instead of Homebrew — see
+# README.md "Apps Provisioned via JumpCloud Catalogue". Only apps with no
+# catalogue entry stay in this Brewfile.
+
 # Gate casks that won't install everywhere
 SKIP=()
-
-# chatgpt requires macOS >= 14 AND arm64
-if [[ "$OS_MAJOR" -lt 14 || "$ARCH" != "arm64" ]]; then
-  SKIP+=("chatgpt")
-fi
 
 # chatgpt-atlas requires macOS >= 14 AND arm64
 if [[ "$OS_MAJOR" -lt 14 || "$ARCH" != "arm64" ]]; then

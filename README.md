@@ -9,6 +9,7 @@ Shell scripts for automated macOS workstation setup, deployed via [JumpCloud Com
 
 - [Overview](#overview)
 - [Workstation Profiles](#workstation-profiles)
+- [Apps Provisioned via JumpCloud Catalogue](#apps-provisioned-via-jumpcloud-catalogue)
 - [Architecture](#architecture)
 - [Scripts](#scripts)
   - [homebrew.sh](#homebrewsh)
@@ -33,6 +34,8 @@ Scripts are assigned to workstation profiles using JumpCloud **Device Groups**: 
 
 Unlike Intune (which lets a script declare "run as signed-in user" vs. "run as root" as a deployment-time setting), **every JumpCloud Command for macOS executes as root by default**. Scripts that need real user context (installing casks into `~/Applications`, writing to `~/.zshrc`, running `brew bundle`) detect the console user with `scutil` and re-exec themselves under that user via `sudo -u`, following [JumpCloud's documented pattern for running commands as the logged-in user](https://jumpcloud.com/support/run-macos-commands-as-current-logged-in-user).
 
+Some applications are provisioned through **JumpCloud's Software Management catalogue** rather than Homebrew — see [Apps Provisioned via JumpCloud Catalogue](#apps-provisioned-via-jumpcloud-catalogue). Those apps are deliberately absent from `business-apps.sh` and `dev-tools.sh`; assign them to the relevant Device Group in the JumpCloud Admin Portal instead.
+
 ## Workstation Profiles
 
 | Profile | Scripts Deployed |
@@ -42,32 +45,45 @@ Unlike Intune (which lets a script declare "run as signed-in user" vs. "run as r
 
 ### Business Workstation
 
-Covers the standard employee toolset — web browser, messaging, AI assistant, screen recording, window management, and hardware authentication.
+Covers the standard employee toolset — messaging, screen recording, window management, and hardware authentication. Chrome, Claude Desktop, and ChatGPT Desktop are provisioned via the JumpCloud catalogue instead (see below); ChatGPT **Atlas** is a separate app with no catalogue entry, so it stays in the Brewfile.
 
 | Cask | Application |
 |------|-------------|
-| `claude` | Claude Desktop |
-| `google-chrome` | Google Chrome |
 | `slack` | Slack |
 | `loom` | Loom Screen Recorder |
 | `rectangle` | Rectangle Window Manager |
 | `yubico-authenticator` | Yubico Authenticator |
-| `chatgpt` | ChatGPT Desktop |
 | `chatgpt-atlas` | ChatGPT Atlas Browser |
 
 ### Developer Workstation
 
-Adds development-specific tools on top of the business baseline — IDEs, AI coding assistants, database clients, CLI utilities, and container infrastructure.
+Adds development-specific tools on top of the business baseline — AI coding assistants, database clients, and CLI utilities. Cursor, GitHub Desktop, and Docker Desktop are provisioned via the JumpCloud catalogue instead (see below); `1password-cli` is the `op` command-line binary, distinct from the catalogued 1Password desktop app, so it stays in the Brewfile.
 
 | Cask | Application |
 |------|-------------|
-| `1password-cli` | 1Password CLI |
+| `1password-cli` | 1Password CLI (`op` binary) |
 | `claude-code` | Claude Code |
-| `cursor` | Cursor IDE |
-| `github` | GitHub Desktop |
 | `pgadmin4` | pgAdmin 4 |
 | `dbvisualizer` | DbVisualizer |
-| `docker-desktop` | Docker Desktop |
+
+## Apps Provisioned via JumpCloud Catalogue
+
+The following apps are managed through JumpCloud's Software Management catalogue and assigned directly to Device Groups in the Admin Portal. They are **not** installed by any script in this repo — do not add them back to a Brewfile, or the catalogue and Homebrew installs will conflict over the same app.
+
+| Catalogue App | Workstation Profile(s) | Was Previously In |
+|---------------|------------------------|--------------------|
+| 1Password | Business, Developer | — (desktop app; `1password-cli` CLI binary still ships via `dev-tools.sh`) |
+| ChatGPT | Business, Developer | `business-apps.sh` (`chatgpt` cask, now removed) |
+| Chrome | Business, Developer | `business-apps.sh` (`google-chrome` cask, now removed) |
+| Claude | Business, Developer | `business-apps.sh` (`claude` cask, now removed) |
+| Cursor | Developer | `dev-tools.sh` (`cursor` cask, now removed) |
+| Docker Desktop | Developer | `dev-tools.sh` (`docker-desktop` cask, now removed) |
+| GitHub Desktop | Developer | `dev-tools.sh` (`github` cask, now removed) |
+| NordVPN | Business, Developer | not previously scripted |
+| VLC | Business, Developer | not previously scripted |
+| Warp | Business, Developer | not previously scripted |
+
+`docker-config.sh` still runs on developer workstations and is unaffected by this change — it locates Docker Desktop in either `~/Applications` or `/Applications` regardless of how it got installed, so it works the same whether Docker arrived via Homebrew or the JumpCloud catalogue.
 
 ## Architecture
 
