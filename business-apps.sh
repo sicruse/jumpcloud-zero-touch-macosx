@@ -86,16 +86,16 @@ mkdir -p "$(dirname "$BREWFILE")"
 cat > "$BREWFILE" <<'EOF'
 cask_args appdir: "~/Applications"
 
-cask "slack"
-cask "loom"
 cask "rectangle"
 cask "chatgpt-atlas"
 EOF
 
-# claude, google-chrome (Chrome), and chatgpt are provisioned through the
-# JumpCloud Software Management catalogue instead of Homebrew — see
-# README.md "Apps Provisioned via JumpCloud Catalogue". Only apps with no
-# catalogue entry stay in this Brewfile.
+# claude, google-chrome (Chrome), chatgpt, and loom are provisioned
+# through the JumpCloud Software Management catalogue instead of
+# Homebrew — see README.md "Apps Provisioned via JumpCloud Catalogue".
+# slack has moved to the Developer workstation (dev-tools.sh). Only
+# apps with no catalogue entry, scoped to Business, stay in this
+# Brewfile.
 
 # Gate casks that won't install everywhere
 SKIP=()

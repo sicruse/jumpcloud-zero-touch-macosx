@@ -87,6 +87,7 @@ cask "1password-cli"
 cask "claude-code"
 cask "pgadmin4"
 cask "dbvisualizer"
+cask "slack"
 EOF
 
 # cursor, github (GitHub Desktop), and docker-desktop are provisioned
@@ -94,7 +95,9 @@ EOF
 # Homebrew — see README.md "Apps Provisioned via JumpCloud Catalogue".
 # Only apps with no catalogue entry stay in this Brewfile. 1password-cli
 # is the `op` CLI binary, distinct from the catalogued 1Password desktop
-# app, so it stays here.
+# app, so it stays here. slack moved here from business-apps.sh — the
+# Developer workstation profile now installs it directly since dev
+# workstations are a superset of Business.
 
 # Suppress the macOS "downloaded from the Internet" Gatekeeper dialog
 # by preventing Homebrew from setting the quarantine extended attribute.

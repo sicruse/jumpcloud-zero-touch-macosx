@@ -2,8 +2,8 @@
 
 Shell scripts for automated macOS workstation setup, deployed via [JumpCloud Commands](https://jumpcloud.com/support/get-started-commands). These scripts silently install and configure applications and system-level preferences — without requiring user interaction or password prompts — for two workstation profiles:
 
-- **Business Workstation** — productivity apps, communications, and security tools for all employees.
-- **Developer Workstation** — IDEs, CLI tools, databases, and container infrastructure layered on top of the business baseline.
+- **Business Workstation** — window management and productivity tools for all employees; most business apps are provisioned via the JumpCloud Software catalogue rather than these scripts.
+- **Developer Workstation** — coding assistants, database clients, CLI utilities, and team messaging layered on top of the business baseline.
 
 ## Table of Contents
 
@@ -45,18 +45,16 @@ Some applications are provisioned through **JumpCloud's Software Management cata
 
 ### Business Workstation
 
-Covers the standard employee toolset — messaging, screen recording, and window management. Chrome, Claude Desktop, and ChatGPT Desktop are provisioned via the JumpCloud catalogue instead (see below); ChatGPT **Atlas** is a separate app with no catalogue entry, so it stays in the Brewfile.
+Covers the standard employee toolset — window management. Chrome, Claude Desktop, ChatGPT Desktop, and Loom are provisioned via the JumpCloud catalogue instead (see below). Slack moved to the Developer workstation profile (developer workstations are a superset of Business, so it's still installed there); ChatGPT **Atlas** is a separate app with no catalogue entry, so it stays in the Brewfile.
 
 | Cask | Application |
 |------|-------------|
-| `slack` | Slack |
-| `loom` | Loom Screen Recorder |
 | `rectangle` | Rectangle Window Manager |
 | `chatgpt-atlas` | ChatGPT Atlas Browser |
 
 ### Developer Workstation
 
-Adds development-specific tools on top of the business baseline — AI coding assistants, database clients, and CLI utilities. Cursor, GitHub Desktop, and Docker Desktop are provisioned via the JumpCloud catalogue instead (see below); `1password-cli` is the `op` command-line binary, distinct from the catalogued 1Password desktop app, so it stays in the Brewfile.
+Adds development-specific tools on top of the business baseline — AI coding assistants, database clients, CLI utilities, and team messaging. Cursor, GitHub Desktop, and Docker Desktop are provisioned via the JumpCloud catalogue instead (see below); `1password-cli` is the `op` command-line binary, distinct from the catalogued 1Password desktop app, so it stays in the Brewfile.
 
 | Cask | Application |
 |------|-------------|
@@ -64,6 +62,7 @@ Adds development-specific tools on top of the business baseline — AI coding as
 | `claude-code` | Claude Code |
 | `pgadmin4` | pgAdmin 4 |
 | `dbvisualizer` | DbVisualizer |
+| `slack` | Slack |
 
 ## Apps Provisioned via JumpCloud Catalogue
 
@@ -78,6 +77,7 @@ The following apps are managed through JumpCloud's Software Management catalogue
 | Cursor | Developer | `dev-tools.sh` (`cursor` cask, now removed) |
 | Docker Desktop | Developer | `dev-tools.sh` (`docker-desktop` cask, now removed) |
 | GitHub Desktop | Developer | `dev-tools.sh` (`github` cask, now removed) |
+| Loom | Business, Developer | `business-apps.sh` (`loom` cask, now removed) |
 | NordVPN | Business, Developer | not previously scripted |
 | VLC | Business, Developer | not previously scripted |
 | Warp | Business, Developer | not previously scripted |
@@ -155,7 +155,6 @@ JumpCloud has no per-Command "run as logged-in user" setting for macOS, so this 
 
 **Platform gating:**
 
-- `chatgpt` — skipped on macOS < 14 or Intel Macs (requires Apple Silicon).
 - `chatgpt-atlas` — skipped on macOS < 14 or Intel Macs (requires Apple Silicon).
 
 ### `dev-tools.sh`
@@ -164,10 +163,6 @@ JumpCloud has no per-Command "run as logged-in user" setting for macOS, so this 
 **Logs to:** `~/Library/Logs/jumpcloud/dev-tools.log`
 
 Installs developer applications via `brew bundle` using a dynamically generated Brewfile. Deployed only to developer workstations. All casks are installed to `~/Applications`. Uses the same self-elevation pattern as `business-apps.sh`.
-
-**Platform gating:**
-
-- `docker-desktop` — skipped on macOS < 14 (Sonoma).
 
 ### `docker-config.sh`
 
@@ -297,8 +292,8 @@ This repo was adapted from an [Intune-based version](https://github.com/sicruse/
 ## Requirements
 
 - **macOS 13** (Ventura) or later
-- **macOS 14** (Sonoma) or later for Docker Desktop and ChatGPT
-- **Apple Silicon** required for ChatGPT Desktop
+- **macOS 14** (Sonoma) or later for Docker Desktop, ChatGPT, and ChatGPT Atlas
+- **Apple Silicon** required for ChatGPT Desktop and ChatGPT Atlas
 - **JumpCloud** enrollment (agent version 2.38.0+ recommended) for automated deployment
 - **Internet access** for Homebrew and cask downloads
 - **Full Disk Access** granted to the JumpCloud agent — required on some macOS versions to avoid `Operation Not Permitted` (result code 1) failures; see [Grant Full Disk Access Permissions to the JumpCloud Agent for MacOS](https://jumpcloud.com/support/grant-full-disk-access-permissions-to-the-jumpcloud-agent-for-macos)
